@@ -15,8 +15,7 @@ interface TransitiveMap<K : Any, V : Any> {
      *
      * It has to be:
      * 1. anti-symmetric: relation(a, b) => !relation(b, a) for all a, b: K.
-     * 2. anti-reflexive: !relation(a, a) for all a: K.
-     * 3. transitive: relation(a, b) and relation (b, c) => relation(a, c) for all a, b, c: K
+     * 2. transitive: relation(a, b) and relation (b, c) => relation(a, c) for all a, b, c: K
      *
      * This means that the graph G = (V, E) where E = relation, V: set of K
      * induced by the relation

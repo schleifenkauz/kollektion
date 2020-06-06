@@ -11,7 +11,7 @@ import kotlin.reflect.full.isSubtypeOf
  * A Type DAG is represents a directed acyclic graph of [KType]s whose edges are given by the subtype-relation.
 */
 class TypeDAG {
-    private val rel = FiniteHomogeneousRelation.withRelation<KType> { a, b -> a != b && b.isSubtypeOf(a) }
+    private val rel = FiniteHomogeneousRelation.withRelation<KType> { a, b ->  b.isSubtypeOf(a) }
 
     /**
      * Add the given [type] to vertex-set `V` of this graph.

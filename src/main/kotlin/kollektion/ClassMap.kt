@@ -34,11 +34,11 @@ class ClassMap<V : Any> private constructor(
         /**
          * @return A [ClassMap] where values are associated with the key class and all of its superclasses
          */
-        fun <V : Any> contravariant(): ClassMap<V> = ClassMap(CachedTransitiveMap) { a, b -> a != b && b.isSuperclassOf(a) }
+        fun <V : Any> contravariant(): ClassMap<V> = ClassMap(CachedTransitiveMap) { a, b -> b.isSuperclassOf(a) }
 
         /**
          * @return A [ClassMap] where values are associated with the key class and all of its subclasses
          */
-        fun <V : Any> covariant(): ClassMap<V> = ClassMap(CachedTransitiveMap) { a, b -> a != b && b.isSubclassOf(a) }
+        fun <V : Any> covariant(): ClassMap<V> = ClassMap(CachedTransitiveMap) { a, b -> b.isSubclassOf(a) }
     }
 }

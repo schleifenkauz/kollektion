@@ -34,12 +34,11 @@ class TypeMap<V : Any> private constructor(
         /**
          * @return A [TypeMap] where values are associated with the key type and all of its supertypes
          */
-        fun <V : Any> contravariant(): TypeMap<V> =
-            TypeMap(CachedTransitiveMap) { a, b -> a != b && b.isSupertypeOf(a) }
+        fun <V : Any> contravariant(): TypeMap<V> = TypeMap(CachedTransitiveMap) { a, b -> b.isSupertypeOf(a) }
 
         /**
          * @return A [TypeMap] where values are associated with the key type and all of its subtypes
          */
-        fun <V : Any> covariant(): TypeMap<V> = TypeMap(CachedTransitiveMap) { a, b -> a != b && b.isSubtypeOf(a) }
+        fun <V : Any> covariant(): TypeMap<V> = TypeMap(CachedTransitiveMap) { a, b -> b.isSubtypeOf(a) }
     }
 }
