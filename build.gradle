@@ -1,0 +1,97 @@
+buildscript {
+    repositories {
+        jcenter()
+    }
+
+    dependencies {
+        classpath "org.jetbrains.dokka:dokka-gradle-plugin:0.9.17"
+        classpath 'com.bmuschko:gradle-nexus-plugin:2.3.1'
+    }
+}
+
+plugins {
+    id 'java'
+    id 'org.jetbrains.kotlin.jvm' version '1.3.70'
+    id 'maven-publish'
+}
+
+apply plugin: 'org.jetbrains.dokka'
+apply plugin: 'com.bmuschko.nexus'
+
+archivesBaseName = 'kollektion'
+group 'com.github.nkb03'
+version '0.1-SNAPSHOT'
+
+sourceCompatibility = 1.8
+
+repositories {
+    mavenCentral()
+}
+
+static String kotlin(Object dep) {
+    return "org.jetbrains.kotlin:kotlin-$dep:1.3.70"
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+            artifact kotlinSourcesJar
+        }
+    }
+}
+
+modifyPom {
+    project {
+        name 'kollektion'
+        description 'Some useful extensions of the Java Collection Framework'
+        url 'https://github.com/nkb03/kollektion'
+        inceptionYear '2020'
+
+        scm {
+            url 'https://github.com/nkb03/kollektion'
+            connection 'git:https://github.com/nkb03/kollektion.git'
+            developerConnection 'git:git://github.com/nkb03/kollektion.git'
+        }
+
+        licenses {
+            license {
+                name 'The Apache Software License, Version 2.0'
+                url 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                distribution 'repo'
+            }
+        }
+
+        developers {
+            developer {
+                id 'santaclaus'
+                name 'Nikolaus Knop'
+                email 'niko.knop003@gmail.com'
+            }
+        }
+    }
+}
+
+extraArchive {
+    sources = true
+    tests = true
+    javadoc = true
+}
+
+dependencies {
+    implementation kotlin('stdlib-jdk8')
+    implementation kotlin('reflect')
+    testImplementation kotlin('test')
+    testImplementation 'org.spekframework.spek2:spek-dsl-jvm:2.0.9'
+    testImplementation 'org.spekframework.spek2:spek-runner-junit5:2.0.9'
+}
+
+compileKotlin {
+    kotlinOptions.jvmTarget = "1.8"
+    kotlinOptions {
+        freeCompilerArgs += "-Xopt-in=kotlin.RequiresOptIn"
+    }
+}
+compileTestKotlin {
+    kotlinOptions.jvmTarget = "1.8"
+}
