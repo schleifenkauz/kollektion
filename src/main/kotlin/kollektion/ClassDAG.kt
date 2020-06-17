@@ -5,13 +5,12 @@
 package kollektion
 
 import kotlin.reflect.KClass
-import kotlin.reflect.full.isSubclassOf
 
 /**
  * A Class DAG is represents a directed acyclic graph of [KClass]s whose edges are given by the subclass-relation.
  */
 class ClassDAG {
-    private val rel = FiniteHomogeneousRelation.withRelation<KClass<*>> { a, b -> b.isSubclassOf(a) }
+    private val rel = FiniteHomogeneousRelation.withRelation<KClass<*>> { a, b -> a.java.isAssignableFrom(b.java) }
 
     /**
      * Add the given class to vertex-set `V` of this graph.

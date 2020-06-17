@@ -6,8 +6,6 @@ package kollektion
 
 import kollektion.TransitiveMap.Factory
 import kotlin.reflect.KClass
-import kotlin.reflect.full.isSubclassOf
-import kotlin.reflect.full.isSuperclassOf
 
 /**
  * A [TransitiveReductionMap] that maps [KClass]es to values
@@ -34,11 +32,13 @@ class ClassMap<V : Any> private constructor(
         /**
          * @return A [ClassMap] where values are associated with the key class and all of its superclasses
          */
-        fun <V : Any> contravariant(): ClassMap<V> = ClassMap(CachedTransitiveMap) { a, b -> b.isSuperclassOf(a) }
+        fun <V : Any> contravariant(): ClassMap<V> =
+            ClassMap(CachedTransitiveMap) { a, b -> b.java.isAssignableFrom(a.java) }
 
         /**
          * @return A [ClassMap] where values are associated with the key class and all of its subclasses
          */
-        fun <V : Any> covariant(): ClassMap<V> = ClassMap(CachedTransitiveMap) { a, b -> b.isSubclassOf(a) }
+        fun <V : Any> covariant(): ClassMap<V> =
+            ClassMap(CachedTransitiveMap) { a, b -> a.java.isAssignableFrom(b.java) }
     }
 }
