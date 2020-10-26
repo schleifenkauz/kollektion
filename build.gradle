@@ -10,78 +10,24 @@ buildscript {
 }
 
 plugins {
-    id 'java'
-    id 'org.jetbrains.kotlin.jvm' version '1.4.0'
-    id 'maven-publish'
+    id 'org.jetbrains.kotlin.jvm' version '1.4.10'
+    id 'hextant-library' version '0.1-SNAPSHOT'
+    id 'io.codearte.nexus-staging' version '0.21.2'
 }
-
-apply plugin: 'org.jetbrains.dokka'
-apply plugin: 'com.bmuschko.nexus'
-
-archivesBaseName = 'kollektion'
-group 'com.github.nkb03'
-version '0.1-SNAPSHOT'
-
-sourceCompatibility = 1.8
 
 repositories {
     mavenCentral()
 }
 
-static String kotlin(Object dep) {
-    return "org.jetbrains.kotlin:kotlin-$dep:1.4.0"
-}
+group 'com.github.nkb03'
+version '1.0-SNAPSHOT'
 
-publishing {
-    publications {
-        maven(MavenPublication) {
-            from components.java
-            artifact kotlinSourcesJar
-        }
-    }
-}
-
-modifyPom {
-    project {
-        name 'kollektion'
-        description 'Some useful extensions of the Java Collection Framework'
-        url 'https://github.com/nkb03/kollektion'
-        inceptionYear '2020'
-
-        scm {
-            url 'https://github.com/nkb03/kollektion'
-            connection 'git:https://github.com/nkb03/kollektion.git'
-            developerConnection 'git:git://github.com/nkb03/kollektion.git'
-        }
-
-        licenses {
-            license {
-                name 'The Apache Software License, Version 2.0'
-                url 'http://www.apache.org/licenses/LICENSE-2.0.txt'
-                distribution 'repo'
-            }
-        }
-
-        developers {
-            developer {
-                id 'santaclaus'
-                name 'Nikolaus Knop'
-                email 'niko.knop003@gmail.com'
-            }
-        }
-    }
-}
-
-extraArchive {
-    sources = true
-    tests = true
-    javadoc = true
-}
+sourceCompatibility = 1.8
 
 dependencies {
-    implementation kotlin('stdlib-jdk8')
-    implementation kotlin('reflect')
-    testImplementation kotlin('test')
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8'
+    implementation 'org.jetbrains.kotlin:kotlin-reflect'
+    testImplementation 'org.jetbrains.kotlin:kotlin-test'
     testImplementation 'org.spekframework.spek2:spek-dsl-jvm:2.0.9'
     testImplementation 'org.spekframework.spek2:spek-runner-junit5:2.0.9'
 }
