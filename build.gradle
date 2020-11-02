@@ -11,7 +11,7 @@ buildscript {
 
 plugins {
     id 'org.jetbrains.kotlin.jvm' version '1.4.10'
-    id 'hextant-library' version '0.1-SNAPSHOT'
+    id 'com.github.nkb03.hextant-library' version '0.1-SNAPSHOT'
     id 'io.codearte.nexus-staging' version '0.21.2'
 }
 
@@ -22,7 +22,7 @@ repositories {
 group 'com.github.nkb03'
 version '1.0-SNAPSHOT'
 
-sourceCompatibility = 1.8
+sourceCompatibility = 11
 
 dependencies {
     implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8'
@@ -34,13 +34,13 @@ dependencies {
 
 compileKotlin {
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = "11"
         freeCompilerArgs += "-Xopt-in=kotlin.RequiresOptIn"
     }
 }
 compileTestKotlin {
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = "11"
         freeCompilerArgs += "-Xopt-in=kotlin.RequiresOptIn"
     }
 }
