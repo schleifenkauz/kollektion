@@ -89,4 +89,9 @@ class Counter<T>(private val set: MutableSet<T> = mutableSetOf()) {
      * Return a [Set] containing all elements with a non-zero count.
      */
     fun asSet(): Set<T> = set
+
+    /**
+     * Return `true` iff the given [element] is associated with a positive count
+     */
+    operator fun contains(element: T): Boolean = counts.containsKey(element)
 }

@@ -19,7 +19,7 @@ repositories {
     mavenCentral()
 }
 
-group 'com.github.nkb03'
+group 'de.schleifenkauz'
 version '1.0-SNAPSHOT'
 
 sourceCompatibility = 11
