@@ -32,7 +32,7 @@ class Trie<L : Any>(var ignoreCase: Boolean = false) {
         for (c in prefix) {
             var nxt = n.children[c]
             if (nxt == null && ignoreCase && c.isLetter()) {
-                nxt = if (c.isUpperCase()) n.children[c.toLowerCase()] else n.children[c.toUpperCase()]
+                nxt = if (c.isUpperCase()) n.children[c.lowercaseChar()] else n.children[c.uppercaseChar()]
             }
             n = nxt ?: return null
         }
