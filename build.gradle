@@ -12,7 +12,6 @@ plugins {
 
 repositories {
     mavenCentral()
-    mavenLocal()
     maven {
         url = uri("https://central.sonatype.com/repository/maven-snapshots/")
     }
@@ -35,9 +34,7 @@ dependencies {
 }
 
 kotlin {
-    jvmToolchain {
-        languageVersion.set(JavaLanguageVersion.of(19))
-    }
+    jvmToolchain(Integer.parseInt(findProperty("jdk_version") as String))
 }
 
 publishing {
