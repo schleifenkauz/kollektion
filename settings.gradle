@@ -1,5 +1,5 @@
 rootProject.name = 'kollektion'
 
-if (file("../reaktive").exists()) {
-    includeBuild("../reaktive")
+if (file("../ReaKtive").exists()) {
+    includeBuild("../ReaKtive")
 }
